@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1ec" />
+    <title>拖拽上传 · 瓷砖选样</title>
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <a class="back" href="index.html">← 返回展示页</a>
+    <h1>拖拽上传款式</h1>
+    <p class="lead">
+      把电脑里的瓷砖照片拖进下方区域（或点击选择），填好尺寸 / 类型 / 颜色后，点「下载 ZIP」，解压到网站文件夹并覆盖，再打开
+      index.html 即可看到图。
+    </p>
+
+    <datalist id="sizes-list">
+      <option value="300×600"></option>
+      <option value="400×800"></option>
+      <option value="600×600"></option>
+      <option value="800×800"></option>
+    </datalist>
+    <datalist id="types-list">
+      <option value="仿古砖"></option>
+      <option value="外墙砖"></option>
+      <option value="地砖"></option>
+      <option value="木纹砖"></option>
+    </datalist>
+    <datalist id="colors-list">
+      <option value="米色"></option>
+      <option value="灰色"></option>
+      <option value="黑色"></option>
+      <option value="白色"></option>
+    </datalist>
+
+    <div class="shop-row">
+      <label for="shop-name">店铺名称（展示页顶部）</label>
+      <input id="shop-name" type="text" value="瓷砖选样" maxlength="40" />
+    </div>
+
+    <div
+      id="dropzone"
+      class="dropzone"
+      role="button"
+      tabindex="0"
+      aria-label="拖放图片到此处或点击选择"
+    >
+      <strong>拖放图片到这里</strong>
+      <span>或点击此区域从电脑选择多张图片</span>
+    </div>
+    <input id="file-input" type="file" accept="image/*" multiple hidden />
+
+    <div class="toolbar">
+      <button type="button" class="primary" id="export-zip" disabled>下载 ZIP（含图片 + 数据）</button>
+      <button type="button" class="ghost" id="export-js">仅下载 tiles.js</button>
+      <button type="button" class="ghost" id="clear-all" disabled>清空列表</button>
+    </div>
+    <p class="hint" id="status"></p>
+
+    <div id="item-list" class="list"></div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>
